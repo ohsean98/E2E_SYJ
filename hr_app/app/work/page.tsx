@@ -4,6 +4,10 @@
 import { useState, useEffect} from 'react';
 import Header from "@/components/Header";
 import SideBar from "@/components/SideBar";
+import style from 'styled-jsx/style';
+import Link from 'next/dist/client/link';
+import OrganizationChart from '@/components/OrganizationChart';
+
 
 export default function Page() {
     const [isLoaded, setIsLoaded] = useState(false);
@@ -23,6 +27,12 @@ export default function Page() {
             }, 100);
             return () => clearTimeout(timer);
         }, []);
+    const [activeTab, setActiveTab] = useState('employeeList');
+    const renderContent = () => {
+        if (activeTab === 'employeeList') return <h1>직원 목록</h1>; //텍스트 제거 후 밑에 카드로 대체 필요 코드가 너무많이 바뀔것같아서 일단 남겨두었습니다.
+        if (activeTab === 'organizationChart') return <h1><OrganizationChart /></h1>;
+        return null;
+    }
   return (
     <div style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh'}}>
       <Header />
@@ -30,7 +40,21 @@ export default function Page() {
       <SideBar />
       <main style={{ flex: 1, padding: '20px'}}>        
         <h1 style={{ textAlign: 'left', marginTop: '20px', fontSize: '24px' }}>인사 관리</h1>
-        <h2 style ={{ textAlign: 'left', marginTop: '10px', fontSize: '18px'}}>직원 목록</h2>
+        <nav>
+            <div>
+                <nav style = {{display: 'flex', gap: '20px'}}>
+                    <button style ={{ textAlign: 'left', marginTop: '10px', fontSize: '18px',cursor: 'pointer'}} onClick={() => setActiveTab('employeeList')}>
+                        직원 목록
+                    </button>
+                    <button style ={{ textAlign: 'left', marginTop: '10px', fontSize: '18px',cursor: 'pointer'}} onClick={() => setActiveTab('organizationChart')}>
+                        조직도
+                    </button>
+                </nav>
+                <div>
+                    {renderContent()}
+                </div>
+            </div>
+        </nav>
         <div style = {{
             display: 'grid',
             gridTemplateColumns: 'repeat(5, 1fr)',

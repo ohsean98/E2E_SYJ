@@ -1,64 +1,51 @@
 "use client";
 
-// function OrganizationChart() {
-//   return (
-//     <>
-//     <div>
-//       <button className='button-style'>1</button>
-//     </div>
-//     <div>
-//       <button className='button-style'>1-1</button>
-//       <button className='button-style'>1-2</button>
-//     </div>
-//     <div>
-//       <button className='button-style'>1-1-1</button>
-//       <button className='button-style'>1-1-2</button>
-//       <button className='button-style'>1-1-3</button>
-//     </div>
-//     </>
-    
-//   );
-// }
-
-// export default OrganizationChart;
-
-
-
+import React from 'react';
 import { useState } from 'react';
 
 type TreeNode = {
   id: string;
   name: string;
+  people: number;
   children?: TreeNode[];
 };
 
 const fileTreeData: TreeNode = {
   id: '1',
   name: 'CEO',
+  people: 1,
   children: [
     {
       id: '1-1',
-      name: '마케팅 사업 본부'
+      name: '마케팅 사업 본부',
+      people: 105
     },
     {
       id: '1-2',
       name: 'IT 사업 본부',
+      people: 97,
       children: [
         { id: '1-2-1',
-          name: '플랫폼 사업 부'},
+          name: '플랫폼 사업 부',
+          people: 29},
         { id: '1-2-2',
           name: '디자인 기획 부',
+          people: 38,
           children: [
             { id: '1-2-2-1',
-              name: '앱 디자인 팀'},
+              name: '앱 디자인 팀',
+              people: 13},
             { id: '1-2-2-2',
-              name: '웹 디자인 팀'},
+              name: '웹 디자인 팀',
+              people: 13},
             { id: '1-2-2-3',
-              name: 'UX/UI 디자인 팀'},
+              name: 'UX/UI 디자인 팀',
+              people: 12},
           ]
         },
         { id: '1-2-3',
-          name: '무슨부'}
+          name: '무슨부',
+          people: 30}
       ],
     },
   ],
@@ -92,18 +79,30 @@ const OrganizationChart = () => {
           onClick={
             isFolder
               ? () => toggleFold(node.id)
-              : () => alertFilePath(nodePath)//추후에 직원 목록 페이지로 연결
+              : () => alertFilePath(nodePath)//현재는 자식부서가 없으면 경로가 알림창으로 뜸, 추후에 해당 부서 직원 목록 페이지로 연결
           }
           style={{ display: 'flex', alignItems: 'center', gap: '4px' }}
         >
-          <span style={{ backgroundColor: 'lightgray', padding: '10px 20px', cursor: 'pointer' }}>
-            {node.name}
+          <span style={{border: '1px solid #ddd',
+                borderRadius: '8px',
+                padding: '20px',
+                backgroundColor: '#f9f9f9', 
+                boxShadow: '0 2px 4px rgba(0, 0, 0, 0.1)',
+                display: 'flex',
+                justifyContent:'space-between',
+                alignItems: 'center'
+                }}>
+            {node.name} <br />{node.people}명
           </span>
         </div>
 
         {isFolder && !isFolded && (
           <div style={{ display: 'flex',paddingLeft: '20px' }}>
-            {node.children?.map(child => recursiveRender(child, nodePath))}
+            {node.children?.map(child => ( //key넣는 위치 ai참조함.. 
+              <React.Fragment key={child.id}> 
+                {recursiveRender(child, nodePath)}
+                </React.Fragment>
+              ))}
           </div>
         )}
       </div>
