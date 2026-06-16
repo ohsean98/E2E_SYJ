@@ -15,6 +15,7 @@ import EmployeeModal from '@/components/EmployeeModal';
 
 
 
+
 export default function Page() {
     const [isLoaded, setIsLoaded] = useState(false);
     const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
@@ -83,6 +84,7 @@ export default function Page() {
             onClick={() => setSelectedEmployee(employee)}
             />
         ))}
+        
             </div>        
         </main>
     </div>
