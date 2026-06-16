@@ -18,7 +18,33 @@ const fileTreeData: TreeNode = {
     {
       id: '1-1',
       name: '마케팅 사업 본부',
-      people: 105
+      people: 105,
+      children: [
+        { id: '1-1-1',
+          name: '브랜드 마케팅 부',
+          people: 35,
+          children: [
+            { id: '1-1-1-1',
+              name: '브랜드 전략 팀',
+              people: 10},
+            { id: '1-1-1-2',
+              name: '브랜드 운영 팀',
+              people: 25}
+          ]
+        },
+        { id: '1-1-2',
+          name: '콘텐츠 마케팅 부',
+          people: 40,
+          children: [
+            { id: '1-1-2-1',
+              name: '콘텐츠 기획 팀',
+              people: 15},
+            { id: '1-1-2-2',
+              name: '콘텐츠 운영 팀',
+              people: 25}
+          ]
+        }
+      ]
     },
     {
       id: '1-2',
@@ -90,7 +116,8 @@ const OrganizationChart = () => {
                 boxShadow: '0 2px 4px rgba(0, 0, 0, 0.1)',
                 display: 'flex',
                 justifyContent:'space-between',
-                alignItems: 'center'
+                alignItems: 'center',
+                cursor: 'pointer'
                 }}>
             {node.name} <br />{node.people}명
           </span>
