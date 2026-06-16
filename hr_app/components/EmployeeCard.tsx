@@ -1,0 +1,76 @@
+'use client';
+export interface Employee{
+    id: number;
+    name: string;
+    part: string;
+    직책: string;
+    이메일: string;
+    사번: number;
+    입사일: number;
+}
+interface EmployeeCardProps {
+    employee: Employee;
+    index: number;
+    isLoaded: boolean;
+    isHovered: boolean;
+    onMouseEnter: () => void;
+    onMouseLeave: () => void;
+    onClick: () => void;
+}
+
+export default function EmployeeCard({
+    employee,
+    index,
+    isLoaded,
+    isHovered,
+    onMouseEnter,
+    onMouseLeave,
+    onClick,
+}: EmployeeCardProps) {
+    return (
+        <div
+        onMouseEnter={onMouseEnter}
+        onMouseLeave={onMouseLeave}
+        onClick={onClick}
+        style={{
+            border: '1px solid #ddd',
+            borderRadius: '8px',
+            padding: '20px',
+            backgroundColor: '#ffffff',
+            boxShadow: isHovered
+            ? '0 8px 16px rgba(0, 0, 0, 0.15)'
+            : '0 2px 4px rgba(0, 0, 0, 0.1)',
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            cursor: 'pointer',
+            opacity: isLoaded ? 1:0,
+            transform: isLoaded
+            ? (isHovered ? 'translateY(0) scale(1.03)' : 'translateY(0)')
+            : 'translateY(20px)',
+            transition: 'all 0.1s ease-out',
+            transitionDelay: isHovered ?'0ms' :'${index * 150}ms',}}
+       >
+        <div>
+            <h3 style={{margin: '0 0 10px 0'}}>{employee.name}</h3>
+            <p style= {{margin: '0 0 5px 0'}}> 부서: {employee.part}</p>
+            <p style={{ margin: 0}}> 직책: {employee.직책}</p>
+        </div>
+        <div style= {{
+            width: '60px',
+            height: '60px',
+            borderRadius: '50%',
+            backgroundColor: '#b3adad',
+            display: 'flex',
+            justifyContent: 'center',
+            alignItems: 'venter',
+            fontSize: '12px',
+            color: '#000000',
+            border: '1px solid #000000',
+        }}>
+            사진
+
+        </div>
+        </div>
+    );
+}
