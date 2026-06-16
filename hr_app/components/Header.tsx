@@ -6,7 +6,7 @@ export default function Header() {
             <nav>
                 <ul style={{ display: 'flex', justifyContent: 'center', listStyle: 'none', gap: '20px', margin: 0, padding: 0}}>
                     <li><Link href="/work">인사 관리</Link></li>
-                    <li><Link href="/hr">업무 관리</Link></li>
+                    <li><Link href="/dashboard">업무 관리</Link></li>
                 </ul>
                 
 
