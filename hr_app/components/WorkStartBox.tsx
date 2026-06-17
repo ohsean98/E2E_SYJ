@@ -1,11 +1,32 @@
 'use client';
 
-import { useState} from 'react';
+import { useState, useEffect} from 'react';
 
 export default function WorkStartBox() {
-    const user = { name: '오승헌', 사번: '01234'};
     const [isWorking, setIsWorking] = useState(false);
-    const [startTime, setStartTime] = useState<string | null>(null);
+    const [startDateTime, setStartDateTime] = useState<Date | null>(null);
+    const [elapsedTime, setElapsedTime] = useState(string)('');
+
+    useEffect(() => {
+        let timer: NodeJS.Timeout;
+
+        if (isWorking && startDateTime) {
+            const calculateTime = () => {
+                const now = new Date();
+                const diff = now.getTime() - startDateTime.getTime();
+
+                const hours = Math.floor(diff/(1000 * 60 * 60));
+                const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000*60));
+
+                setElapsedTime(`${hours}:${minutes}`);
+            };
+
+            calculateTime();
+            timer = setInterval(calculateTime, 60000);
+        }
+
+        return () => clearInterval(timer);
+    }, [isWorking, startDateTime, setElapsedTime]);
     const handleWorkToggle = () => {
         if(!isWorking) {
             const now = new Date();
@@ -14,11 +35,12 @@ export default function WorkStartBox() {
             const formattedTime = `${hours}:${minutes}`;
 
             setIsWorking(true);
-            setStartTime(formattedTime);
+            setStartDateTime(new Date());
         } else {
             if (confirm('업무를 종료하시겠습니까?')) {
                 setIsWorking(false);
-                setStartTime(null);
+                setStartDateTime(null);
+                setElapsedTime('');
             }
 
         }
@@ -27,7 +49,7 @@ export default function WorkStartBox() {
         <div style={{
         backgroundColor: '#f8f9fa',
         border: '1px solid #e0ecef',
-        borderRadius: '12px',
+        borderRadius: '20px',
         width: '150px',
         boxShadow: '0 4px 12px rgba(0,0,0,0.05)',
         display: 'flex',
@@ -36,11 +58,13 @@ export default function WorkStartBox() {
         
         }}>
         <div>
-            <h3 style={{ margin: 0, fontSize: '18px', fontWeight: 'bold', color:'#212529'}}>
+            <h3 style={{ textAlign:'center',margin: 0, fontSize: '18px', fontWeight: 'bold', color:'#212529'}}>
             오늘 업무 시작
             </h3>
-            <p style={{ margin: '4px 0 0 0', fontSize: '13px', color: '#868e96'}}>
-                {isWorking ? '근무 중입니다.':'출근 시간을 기록해 주세요.'}
+            <p style={{ textAlign: 'center',margin: '4px 0 0 0', fontSize: '13px', color: '#868e96', whiteSpace: 'pre-line'}}>
+                {isWorking 
+                ?`근무 중입니다.\n금일 업무 시간: ${elapsedTime}`
+                :'업무 시작을 눌러주세요. '}
             </p>
             </div>
             <button
@@ -63,13 +87,6 @@ export default function WorkStartBox() {
             }}
             >
                 <span> {isWorking ?' 업무 종료하기':'업무 시작하기'}</span>
-                {isWorking && startTime &&(
-                    <span style={{ fontSize: '12px',fontWeight:'normal',color:'#0ca678'}}>
-                        금일 업무 시간: {startTime}
-                    </span>
-
-                )}
-
             </button>
 
         </div>
