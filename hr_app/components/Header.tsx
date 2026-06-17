@@ -41,7 +41,7 @@ export default function Header() {
                             transition: 'all 0.2s'
                         }}
                         
-                        onMouseEnter={(e) => {
+                        onMouseEnter={(e) => { //tailwind로 변경 필요
                             e.currentTarget.style.color = '#ffffff';
                             e.currentTarget.style.backgroundColor = '#334155';
                         }}

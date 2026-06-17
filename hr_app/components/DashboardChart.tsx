@@ -3,7 +3,7 @@ import {BarChart,Bar} from "recharts";
 
 export default function Home() {
 const data = [
-  {name: '1호기', 총가동시간: 3000, 중단시간: 2400, 가동률: 2500},
+  {name: '1호기', 총가동시간: 2500, 중단시간: 2400, 가동률: 2500},
   {name: '2호기', 총가동시간: 2000, 중단시간: 1398, 가동률: 2210},
   {name: '3호기', 총가동시간: 2780, 중단시간: 2400, 가동률: 2500}
 ];

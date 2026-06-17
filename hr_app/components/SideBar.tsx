@@ -1,5 +1,5 @@
 'use client'
-
+//컴포넌트 교체 식으로 변경할 것 (사이드바 토글로 바꾸거나 탭에 따라 메뉴 변경)
 import Link from "next/link";
 export default function SideBar() {
     return (
@@ -31,7 +31,7 @@ export default function SideBar() {
                 gap: '8px' // 메뉴들 사이의 간격
             }}>
                 <li>
-                    <Link href="/" style={{
+                    <Link href="/" style={{ //link 대신 컴포넌트 호출 식으로 변경. 렌더와 재사용성 살리기 위함. (React 활용)
                         display: 'block',
                         padding: '12px 16px',
                         borderRadius: '8px',
