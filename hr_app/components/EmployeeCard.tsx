@@ -1,5 +1,5 @@
-'use client';
-export interface Employee{
+'use client'; //브라우저 환경에서 작동하는 클라이언트 선언
+export interface Employee{ //page.tsx로부터 받아올 데이터와 함수 타입 정의
     id: number;
     name: string;
     part: string;
