@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { useState } from 'react';
+import EmployeeListSide from './EmployeeListSide';
 
 type TreeNode = {
   id: string;
@@ -77,11 +78,12 @@ const fileTreeData: TreeNode = {
   ],
 };
 
-const OrganizationChart = () => {
-  const [foldedNodes, setFoldedNodes] = useState<Set<string>>(new Set());
+const OrganizationChart = () => {//Set,string> -> 인터페이스로 변경 인터페이스 안쓰면 set삭제
+  const [foldedNodes, setFoldedNodes] = useState<Set<string>>(new Set(['1','1-1','1-1-1','1-1-2','1-2','1-2-2',]));//조직도를 위함, 초기상태는 접힌상태
+  const [isOpen, setIsOpen] = useState(false);//직원목록창을 위함
 
   const toggleFold = (nodeId: string) => {
-    setFoldedNodes(prev => { //prev는 이전 foldedNodes의 상태를 나타냄
+    setFoldedNodes(prev => {
       const next = new Set(prev);
       next.has(nodeId) ? next.delete(nodeId) : next.add(nodeId);
       return next;
@@ -89,11 +91,7 @@ const OrganizationChart = () => {
   };
 
 //여기까지 공부더필요...
-
-  const alertFilePath = (path: string[]) => {
-    alert(`File path: ${path.join('>')}`);
-  };
-
+  
   const recursiveRender = (node: TreeNode, currentPath: string[] = []) => {
     const isFolder = node.children && node.children.length > 0;
     const isFolded = foldedNodes.has(node.id);
@@ -105,7 +103,7 @@ const OrganizationChart = () => {
           onClick={
             isFolder
               ? () => toggleFold(node.id)
-              : () => alertFilePath(nodePath)//현재는 자식부서가 없으면 경로가 알림창으로 뜸, 추후에 해당 부서 직원 목록 페이지로 연결
+              : () => setIsOpen(prev => !prev)
           }
           style={{ display: 'flex', alignItems: 'center', gap: '4px' }}
         >
@@ -123,12 +121,13 @@ const OrganizationChart = () => {
           </span>
         </div>
 
-        {isFolder && !isFolded && (
+        
+        {isFolder && !isFolded && (//isFolder는 큰 의미가 없음
           <div style={{ display: 'flex',paddingLeft: '20px' }}>
             {node.children?.map(child => ( //key넣는 위치 ai참조함.. 
-              <React.Fragment key={child.id}> 
+              <div key={child.id}> 
                 {recursiveRender(child, nodePath)}
-                </React.Fragment>
+                </div>
               ))}
           </div>
         )}
@@ -136,7 +135,28 @@ const OrganizationChart = () => {
     );
   };
 
-  return <div>{recursiveRender(fileTreeData, [])}</div>;
+  return (
+  <div>
+    {recursiveRender(fileTreeData, [])}
+
+    <div
+      style={{
+        position: 'fixed',
+        top: 0,
+        right: '0px',
+        height: '100vh',
+        width: '250px',
+        transform: isOpen
+          ? 'translateX(0)'
+          : 'translateX(100%)',
+        transition: 'transform 0.3s ease',
+        zIndex:9999
+      }}
+    >
+      <EmployeeListSide />
+    </div>
+  </div>
+  );
 };
 
 export default OrganizationChart;

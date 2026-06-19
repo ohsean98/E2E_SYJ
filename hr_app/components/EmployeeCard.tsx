@@ -4,9 +4,10 @@ export interface Employee{
     name: string;
     part: string;
     직책: string;
-    이메일: string;
-    사번: number;
-    입사일: number;
+    
+    이메일?: string;
+    사번?: number;
+    입사일?: number;
 }
 interface EmployeeCardProps {
     employee: Employee;
