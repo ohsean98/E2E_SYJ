@@ -3,14 +3,14 @@
 import React from 'react';
 import { useState } from 'react';
 import EmployeeListSide from './EmployeeListSide';
-
+//interface로 변경 필요
 type TreeNode = {
   id: string;
   name: string;
   people: number;
   children?: TreeNode[];
 };
-
+// 현재는 DB에 무리가 갈 수 있는 구조.
 const fileTreeData: TreeNode = {
   id: '1',
   name: 'CEO',
@@ -160,5 +160,7 @@ const OrganizationChart = () => {//Set,string> -> 인터페이스로 변경 인�
 };
 
 export default OrganizationChart;
+
+//next로 최적화. 지금은 react 방식임. 
 
 

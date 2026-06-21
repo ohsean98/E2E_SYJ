@@ -2,7 +2,7 @@ import Header from '@/components/Header'
 import SideBar from  '@/components/SideBar'
 import DashboardChart from '@/components/DashboardChart'
 
-export default function Home() {
+export default function Home() { 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh'}}>
       <Header />

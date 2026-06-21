@@ -90,9 +90,10 @@ export default function DashboardPage() {
               marginBottom: "24px",
             }}
           >
-            <div style={cardStyle}>
+            {/* interface 사용하여 toLocaleString 제거하는 쪽으로 */}
+            <div style={cardStyle}> 
               <p>전일 목표 생산량</p>
-              <h2>{totalTarget.toLocaleString()}개</h2>
+              <h2>{totalTarget.toLocaleString()}개</h2> 
             </div>
 
             <div style={cardStyle}>
@@ -114,7 +115,8 @@ export default function DashboardPage() {
 
           <div style={sectionStyle}>
             <h2>라인별 생산 현황</h2>
-
+            
+            {/* th바꾸기-문제는 없으나 tailwind css방식으로 바꿀 것 */}
             <table style={tableStyle}>
               <thead>
                 <tr>
@@ -156,6 +158,7 @@ export default function DashboardPage() {
                     <p>실적률: {item.achievement}%</p>
                     <p>불량률: {item.defect}%</p>
 
+                    {/* 삼항연산자로 바꾸면 더 좋음-바꿀것 */}
                     {item.achievement < 80 && (
                       <p style={{ color: "#b45309", fontWeight: "bold" }}>
                         생산 지연 확인 필요
@@ -203,7 +206,7 @@ export default function DashboardPage() {
     </div>
   );
 }
-
+// tailwind 방식으로 쪼끔 바꿀 것
 const cardStyle = {
   backgroundColor: "white",
   border: "1px solid #ddd",
