@@ -9,26 +9,20 @@ const data = [
 ];
 
   return (
-    <main style = {{padding: '20px', fontFamily: 'sans-serif'}}>
+    <main className = "p-5 font-[sans-serif]">
       <div>
         <h2>대시보드 메인 화면</h2>
       </div>
-      <div style = {{ width: '100%', height: '100px'}}>
-        <h1 style = {{textAlign: 'center'}}>실시간 공정 가동 모니터링</h1>   
+      <div className = "w-full h-25">
+        <h1 className = "text-center">실시간 공정 가동 모니터링</h1>   
       </div>
-      <div style = {{ 
-        width: '100%',
-        display: 'flex',
-        justifyContent: 'center',
-        height: '300px',
-        }}>
+      <div className = "w-full flex justify-center h-75">
         <BarChart width={250} height={300} data={data}>
           <Bar dataKey="총가동시간" />
         </BarChart>
       </div>
-      <h1 style = {{textAlign: 'center'}}> 안녕하세요, E2E프로젝트 메인 페이지 입니다.</h1>
-      <p style = {{textAlign: 'center'}}> 이 프로젝트는 배종현님의 주도 아래 오승헌, 한유진, 박준희 3인이 참여하고 있습니다.</p>
-
+      <h1 className = "text-center"> 안녕하세요, E2E프로젝트 메인 페이지 입니다.</h1>
+      <p className = "text-center"> 이 프로젝트는 배종현님의 주도 아래 오승헌, 한유진, 박준희 3인이 참여하고 있습니다.</p>
     </main>
   );
 }

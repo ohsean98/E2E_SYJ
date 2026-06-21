@@ -53,22 +53,11 @@ export default function EmployeeCard({
             transitionDelay: isHovered ?'0ms' :'${index * 150}ms',}}
        >
         <div>
-            <h3 style={{margin: '0 0 10px 0'}}>{employee.name}</h3>
-            <p style= {{margin: '0 0 5px 0'}}> 부서: {employee.part}</p>
-            <p style={{ margin: 0}}> 직책: {employee.직책}</p>
+            <h3 className = "mb-2.5">{employee.name}</h3>
+            <p className="mt-0 mb-[5px] mx-0"> 부서: {employee.part}</p>
+            <p className="m-0"> 직책: {employee.직책}</p>
         </div>
-        <div style= {{
-            width: '60px',
-            height: '60px',
-            borderRadius: '50%',
-            backgroundColor: '#b3adad',
-            display: 'flex',
-            justifyContent: 'center',
-            alignItems: 'venter',
-            fontSize: '12px',
-            color: '#000000',
-            border: '1px solid #000000',
-        }}>
+        <div className="w-[60px] h-[60px] rounded-full bg-[#b3adad] flex justify-center items-center text-xs text-black border border-black">
             사진
 
         </div>

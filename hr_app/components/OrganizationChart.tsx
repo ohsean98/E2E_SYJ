@@ -81,23 +81,15 @@ const OrganizationChart = () => {
               ? () => toggleFold(node.id)
               : () => alertFilePath(nodePath)//현재는 자식부서가 없으면 경로가 알림창으로 뜸, 추후에 해당 부서 직원 목록 페이지로 연결
           }
-          style={{ display: 'flex', alignItems: 'center', gap: '4px' }}
+          className="flex items-center gap-1"
         >
-          <span style={{border: '1px solid #ddd',
-                borderRadius: '8px',
-                padding: '20px',
-                backgroundColor: '#f9f9f9', 
-                boxShadow: '0 2px 4px rgba(0, 0, 0, 0.1)',
-                display: 'flex',
-                justifyContent:'space-between',
-                alignItems: 'center'
-                }}>
+          <span className="border border-[#ddd] rounded-lg p-5 bg-[#f9f9f9] shadow-[0_2px_4px_rgba(0,0,0,0.1)] flex justify-between items-center">
             {node.name} <br />{node.people}명
           </span>
         </div>
 
         {isFolder && !isFolded && (
-          <div style={{ display: 'flex',paddingLeft: '20px' }}>
+          <div className="flex pl-5">
             {node.children?.map(child => ( //key넣는 위치 ai참조함.. 
               <React.Fragment key={child.id}> 
                 {recursiveRender(child, nodePath)}

@@ -4,11 +4,11 @@ import DashboardChart from '@/components/DashboardChart'
 
 export default function Home() { 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh'}}>
+    <div className = "flex flex-col min-h-screen">
       <Header />
-      <div style={{ display: 'flex', flex: 1}}>
+      <div className = "flex flex-1">
       <SideBar />
-      <main style={{ flex: 1, padding: '0px'}}>
+      <main className = "flex-1 p-0">
         <DashboardChart />
       </main>
 

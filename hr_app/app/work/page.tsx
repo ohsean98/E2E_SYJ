@@ -43,19 +43,19 @@ export default function Page() {
         return null;
     }
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh'}}>
+    <div className = "flex flex-col min-h-screen">
       <Header />
-      <div style={{ display: 'flex', flex: 1}}>
+      <div className = "flex flex-1">
       <SideBar />
-      <main style={{ flex: 1, padding: '20px'}}>        
-        <h1 style={{ textAlign: 'left', marginTop: '20px', fontSize: '24px' }}>인사 관리</h1>
+      <main className = "flex-1 p-5">        
+        <h1 className = "text-left mt-5 text-2xl">인사 관리</h1>
         <nav>
             <div>
-                <nav style = {{display: 'flex', gap: '20px'}}>
-                    <button style ={{ textAlign: 'left', marginTop: '10px', fontSize: '18px',cursor: 'pointer'}} onClick={() => setActiveTab('employeeList')}>
+                <nav className = "flex gap-5">
+                    <button className = "text-left mt-2.5 text-lg cursor-pointer" onClick={() => setActiveTab('employeeList')}>
                         직원 목록
                     </button>
-                    <button style ={{ textAlign: 'left', marginTop: '10px', fontSize: '18px',cursor: 'pointer'}} onClick={() => setActiveTab('organizationChart')}>
+                    <button className = "text-left mt-2.5 text-lg cursor-pointer" onClick={() => setActiveTab('organizationChart')}>
                         조직도
                     </button>
                 </nav>
@@ -64,12 +64,7 @@ export default function Page() {
                 </div>
             </div>
         </nav>
-        <div style = {{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(5, 1fr)',
-            gap:'100px',
-            marginTop: '20px',
-        }}>
+        <div className = "grid grid-cols-5 gap-24 mt-5">
         
         {employees.map((employee, index) => (
             <EmployeeCard
