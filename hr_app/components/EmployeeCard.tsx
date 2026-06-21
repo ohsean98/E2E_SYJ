@@ -54,10 +54,10 @@ export default function EmployeeCard({
        >
         <div>
             <h3 className = "mb-2.5">{employee.name}</h3>
-            <p className="mt-0 mb-[5px] mx-0"> 부서: {employee.part}</p>
+            <p className="mt-0 mb-1.25 mx-0"> 부서: {employee.part}</p>
             <p className="m-0"> 직책: {employee.직책}</p>
         </div>
-        <div className="w-[60px] h-[60px] rounded-full bg-[#b3adad] flex justify-center items-center text-xs text-black border border-black">
+        <div className="w-15 h-15 rounded-full bg-[#b3adad] flex justify-center items-center text-xs text-black border border-black">
             사진
 
         </div>
