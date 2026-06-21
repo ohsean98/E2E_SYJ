@@ -28,7 +28,6 @@ export default function Page() {
         return () => clearTimeout(timer);
     }, []);
 
-    // 💡 Header, SideBar, 최외곽 flex 구조를 전부 빼버리고 진짜 '내용물'만 리턴합니다!
     return (
         <>
             <h1 className="text-2xl font-bold text-slate-800 mt-2">인사 관리</h1>
