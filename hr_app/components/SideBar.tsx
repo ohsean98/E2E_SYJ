@@ -1,16 +1,54 @@
+'use client'
 
+import { useState } from "react";
+import EmployeeList from "./EmployeeList";
+import OrganizationChart from "./OrganizationChart";
 
-<div>사이드바</div>
-import Link from "next/link";
-export default function SideBar() {
+export default function SideBar({setActiveTab}: {setActiveTab: (tab: string) => void}) {
     return (
-        <div style={{ width: '200px', backgroundColor: '#f0f0f0', padding: '20px'}}> 
-            <h1>사이드 메뉴</h1>
-            <ul>
-                <li><Link href="#">대시보드</Link></li>
-                <li><Link href="#">메뉴1</Link></li>
-                <li><Link href="#">메뉴2</Link></li>
-                <li><Link href="#">메뉴3</Link></li>
+        
+        <div className="w-60 min-w-60 shrink-0 bg-slate-50 border-r border-slate-200 px-4 py-6 flex flex-col gap-5 min-h-[calc(100vh-60px)]">
+            <h2 className="text-xs font-bold text-slate-400 mt-0 mr-0 mb-2 ml-3 tracking-[0.5px]">
+                인사 서비스 메뉴
+            </h2>
+            <ul className="list-none p-0 m-0 flex flex-col gap-2">
+                <li>
+                    <h3
+                    onClick={()=>{
+                        setActiveTab('dashboardchart')
+                    }}
+                        className="block px-4 py-3 rounded-lg text-slate-500 text-sm font-medium no-underline transition-all hover:bg-slate-100 hover:text-slate-800"
+                    >
+                        대시보드 메인
+                    </h3>
+                </li>
+                <li>
+                    <h3
+                    onClick={() => {
+                        setActiveTab('employeeList');
+                    }}
+                        className="block px-4 py-3 rounded-lg text-slate-500 text-sm font-medium no-underline transition-all hover:bg-slate-100 hover:text-slate-800"
+                    >
+                        사원 목록 관리
+                    </h3>
+                </li>
+                <li>
+                    <h3
+                    onClick={() => {
+                        setActiveTab('organizationChart');
+                    }}
+                        className="block px-4 py-3 rounded-lg text-slate-500 text-sm font-medium no-underline transition-all hover:bg-slate-100 hover:text-slate-800"
+                    >
+                        조직도 조회
+                    </h3>
+                </li>
+                <li>
+                    <h3
+                        className="block px-4 py-3 rounded-lg text-slate-500 text-sm font-medium no-underline transition-all hover:bg-slate-100 hover:text-slate-800"
+                    >
+                        ⏱ 근태/출퇴근 관리
+                    </h3>
+                </li>
             </ul>
         </div>
     );
