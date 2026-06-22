@@ -14,6 +14,8 @@ export default function Nav({setActiveTab,}: {setActiveTab: (tab: string) => voi
           onClick={() => setActiveTab('employeeList')}
 
           className="
+            cursor-pointer
+
             pb-3
 
             text-base
@@ -38,6 +40,8 @@ export default function Nav({setActiveTab,}: {setActiveTab: (tab: string) => voi
           }
 
           className="
+            cursor-pointer
+
             pb-3
 
             text-base

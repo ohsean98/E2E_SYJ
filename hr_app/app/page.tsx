@@ -29,3 +29,6 @@ export default function Home() {
     </div>
     );
   }
+// white space 옵션 확인
+// overflow x auto 옵션 확인
+// 

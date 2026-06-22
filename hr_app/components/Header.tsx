@@ -15,7 +15,7 @@ export default function Header({setActiveTab}: {setActiveTab: (tab: string) => v
                     <li>
                         <h1
                         onClick={()=>{setActiveTab('hrmain')}}
-                            className="text-slate-300 no-underline px-4 py-2 rounded-md text-[15px] font-medium block transition-all hover:text-white hover:bg-slate-700"
+                            className="text-slate-300 cursor-pointer no-underline px-4 py-2 rounded-md text-[15px] font-medium block transition-all hover:text-white hover:bg-slate-700"
                         >
                             인사 관리
                         </h1>
@@ -23,7 +23,7 @@ export default function Header({setActiveTab}: {setActiveTab: (tab: string) => v
                     <li>
                         <h1
                         onClick={()=>{setActiveTab('workmain')}}
-                            className="text-slate-300 no-underline px-4 py-2 rounded-md text-[15px] font-medium block transition-all hover:text-white hover:bg-slate-700"
+                            className="text-slate-300 cursor-pointer no-underline px-4 py-2 rounded-md text-[15px] font-medium block transition-all hover:text-white hover:bg-slate-700"
                         >
                             업무 관리
                         </h1>

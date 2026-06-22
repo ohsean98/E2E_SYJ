@@ -50,8 +50,7 @@ export default function EmployeeCard({
             transform: isLoaded
             ? (isHovered ? 'translateY(0) scale(1.03)' : 'translateY(0)')
             : 'translateY(20px)',
-            transition: 'all 0.1s ease-out',
-            transitionDelay: isHovered ?'0ms' :'${index * 150}ms',}}
+            transition: 'all 0.1s ease-out',}}
        >
         <div>
             <h3 className = "mb-2.5">{employee.name}</h3>
