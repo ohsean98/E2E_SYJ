@@ -1,17 +1,17 @@
 'use client'
-//컴포넌트 교체 식으로 변경할 것 (사이드바 토글로 바꾸거나 탭에 따라 메뉴 변경)
-import Link from "next/link";
+
 import { useState } from "react";
 import EmployeeList from "./EmployeeList";
 import OrganizationChart from "./OrganizationChart";
 
 export default function SideBar({setActiveTab}: {setActiveTab: (tab: string) => void}) {
     return (
-        <div className="w-60 bg-slate-50 border-r border-slate-200 px-4 py-6 flex flex-col gap-5 min-h-[calc(100vh-60px)]">
+        
+        <div className="w-60 min-w-60 shrink-0 bg-slate-50 border-r border-slate-200 px-4 py-6 flex flex-col gap-5 min-h-[calc(100vh-60px)]">
             <h2 className="text-xs font-bold text-slate-400 mt-0 mr-0 mb-2 ml-3 tracking-[0.5px]">
                 인사 서비스 메뉴
             </h2>
-            <ul className="list-none p-0 m-0 flex flex-col gap-2"> {/* 메뉴들 사이의 간격 */}
+            <ul className="list-none p-0 m-0 flex flex-col gap-2">
                 <li>
                     <h3
                     onClick={()=>{

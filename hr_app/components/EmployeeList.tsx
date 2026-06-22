@@ -4,6 +4,7 @@ import React, { useEffect } from 'react';
 import { useState } from 'react';
 import EmployeeCard, { Employee } from './EmployeeCard';
 import EmployeeModal from './EmployeeModal';
+import OrganizationChart from './OrganizationChart';
 
 export default function EmployeeList() {
     const [isLoaded, setIsLoaded] = useState(false);
@@ -25,6 +26,11 @@ export default function EmployeeList() {
                     }, 100);
                     return () => clearTimeout(timer);
                 }, []);
+                const [activeTab, setActiveTab] = useState('employeeList');
+                const renderContent = () => {
+                    if (activeTab === 'employeeList') return <h1><EmployeeList /></h1>;
+                    if (activeTab === 'organizationChart') return <h1><OrganizationChart setActiveTab={setActiveTab}/></h1>;
+                }
   return (
   <div>
     <div>

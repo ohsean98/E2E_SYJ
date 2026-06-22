@@ -7,15 +7,14 @@ import { useState } from 'react';
 import EmployeeList from '@/components/EmployeeList';
 import OrganizationChart from '@/components/OrganizationChart';
 import WorkMain from '@/components/WorkMain';
-import HrMain from '@/components/HrMain';
+import Nav from '@/components/Nav';
 
 export default function Home() {
   const [activeTab, setActiveTab] = useState('dashboardchart');
   const renderContent = () => {
-    if (activeTab === 'employeeList') return <h1><HrMain /></h1>;
-    if (activeTab === 'organizationChart') return <h1><OrganizationChart setActiveTab={setActiveTab} /></h1>;
+    if (activeTab === 'employeeList') return <h1><Nav setActiveTab={setActiveTab}/><EmployeeList /></h1>;
+    if (activeTab === 'organizationChart') return <h1><Nav setActiveTab={setActiveTab}/><OrganizationChart setActiveTab={setActiveTab} /></h1>;
     if (activeTab === 'dashboardchart') return <h1><DashboardChart /></h1>
-    if (activeTab === 'hrmain') return <h1><HrMain /></h1>
     if (activeTab === 'workmain') return <h1><WorkMain /></h1>
   }
   return (
