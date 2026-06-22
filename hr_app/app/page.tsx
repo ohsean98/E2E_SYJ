@@ -1,18 +1,32 @@
+'use client'
+
 import Header from '@/components/Header'
 import SideBar from  '@/components/SideBar'
 import DashboardChart from '@/components/DashboardChart'
+import { useState } from 'react';
+import EmployeeList from '@/components/EmployeeList';
+import OrganizationChart from '@/components/OrganizationChart';
+import WorkMain from '@/components/WorkMain';
+import HrMain from '@/components/HrMain';
 
-export default function Home() { 
+export default function Home() {
+  const [activeTab, setActiveTab] = useState('dashboardchart');
+  const renderContent = () => {
+    if (activeTab === 'employeeList') return <h1><HrMain /></h1>;
+    if (activeTab === 'organizationChart') return <h1><OrganizationChart setActiveTab={setActiveTab} /></h1>;
+    if (activeTab === 'dashboardchart') return <h1><DashboardChart /></h1>
+    if (activeTab === 'hrmain') return <h1><HrMain /></h1>
+    if (activeTab === 'workmain') return <h1><WorkMain /></h1>
+  }
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh'}}>
-      <Header />
-      <div style={{ display: 'flex', flex: 1}}>
-      <SideBar />
-      <main style={{ flex: 1, padding: '0px'}}>
-        <DashboardChart />
-      </main>
-
+    <div className = "flex flex-col min-h-screen">
+          <Header setActiveTab={setActiveTab}/>
+          <div className = "flex flex-1">
+          <SideBar setActiveTab={setActiveTab}/> 
+          <main className = "flex-1 p-5">
+            {renderContent()}
+             </main>
+        </div>
     </div>
-  </div>
-  )
-}
+    );
+  }

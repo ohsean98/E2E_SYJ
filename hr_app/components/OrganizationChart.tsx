@@ -3,6 +3,8 @@
 import React from 'react';
 import { useState } from 'react';
 import EmployeeListSide from './EmployeeListSide';
+import Nav from './Nav';
+
 //interface로 변경 필요
 type TreeNode = {
   id: string;
@@ -78,7 +80,7 @@ const fileTreeData: TreeNode = {
   ],
 };
 
-const OrganizationChart = () => {//Set,string> -> 인터페이스로 변경 인터페이스 안쓰면 set삭제
+export default function OrganizationChart ({setActiveTab}: {setActiveTab: (tab: string) => void}){//Set,string> -> 인터페이스로 변경 인터페이스 안쓰면 set삭제
   const [foldedNodes, setFoldedNodes] = useState<Set<string>>(new Set(['1','1-1','1-1-1','1-1-2','1-2','1-2-2',]));//조직도를 위함, 초기상태는 접힌상태
   const [isOpen, setIsOpen] = useState(false);//직원목록창을 위함
 
@@ -105,25 +107,15 @@ const OrganizationChart = () => {//Set,string> -> 인터페이스로 변경 인�
               ? () => toggleFold(node.id)
               : () => setIsOpen(prev => !prev)
           }
-          style={{ display: 'flex', alignItems: 'center', gap: '4px' }}
+          className="flex items-center gap-1"
         >
-          <span style={{border: '1px solid #ddd',
-                borderRadius: '8px',
-                padding: '20px',
-                backgroundColor: '#f9f9f9', 
-                boxShadow: '0 2px 4px rgba(0, 0, 0, 0.1)',
-                display: 'flex',
-                justifyContent:'space-between',
-                alignItems: 'center',
-                cursor: 'pointer'
-                }}>
+          <span className="border border-[#ddd] rounded-lg p-5 bg-[#f9f9f9] shadow-[0_2px_4px_rgba(0,0,0,0.1)] flex justify-between items-center">
             {node.name} <br />{node.people}명
           </span>
         </div>
 
-        
-        {isFolder && !isFolded && (//isFolder는 큰 의미가 없음
-          <div style={{ display: 'flex',paddingLeft: '20px' }}>
+        {isFolder && !isFolded && (
+          <div className="flex pl-5">
             {node.children?.map(child => ( //key넣는 위치 ai참조함.. 
               <div key={child.id}> 
                 {recursiveRender(child, nodePath)}
@@ -136,7 +128,8 @@ const OrganizationChart = () => {//Set,string> -> 인터페이스로 변경 인�
   };
 
   return (
-  <div>
+  <div className = "flex-1 p-5">
+  <h1><Nav setActiveTab={setActiveTab} /></h1>
     {recursiveRender(fileTreeData, [])}
 
     <div
@@ -158,8 +151,6 @@ const OrganizationChart = () => {//Set,string> -> 인터페이스로 변경 인�
   </div>
   );
 };
-
-export default OrganizationChart;
 
 //next로 최적화. 지금은 react 방식임. 
 
